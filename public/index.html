@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saltmarsh AI</title>
-<meta name="description" content="Saltmarsh AI is a technology and AI consultancy for schools and small organizations: build-or-buy advice, AI assistants, workflow automation, and staff training. Salt Lake City, Utah.">
+<meta name="description" content="Saltmarsh AI helps growing businesses and colleges find where AI pays off: workflow automation, AI assistants and agents, enrollment assistants, team training, and fractional AI leadership. Salt Lake City, Utah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -67,6 +67,11 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 .services ul{margin:.25rem 0 0;padding-left:1.1rem;color:var(--muted)}
 .services ul li{display:list-item;padding:0;border:0;margin:0 0 .3rem}
 
+/* Offers */
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:0;padding:0;list-style:none}
+.offers li{border-top:3px solid var(--pickle);padding-top:1rem}
+.offers p{color:var(--muted);margin:0}
+
 /* Principles */
 .principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 4rem;margin:0;padding:0;list-style:none}
 .principles li{padding-left:1.25rem;border-left:3px solid var(--grass)}
@@ -96,7 +101,7 @@ section{padding:clamp(3.5rem,8vw,6.5rem) 0}
 /* More work: three columns on laptops, a swipeable strip on phones */
 .more{padding-top:0}
 .more h2{font-size:clamp(1.6rem,3vw,2.1rem)}
-.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem}
+.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
 .strip article{border-top:1px solid rgba(238,243,238,.35);padding-top:1.25rem}
 .strip h3{color:#fff}
 .strip p{color:#C9D8D1;margin-bottom:.75rem}
@@ -114,7 +119,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
 @media (max-width:760px){
   .intro-row,.services li,.case,.about{grid-template-columns:minmax(0,1fr)}
-  .principles{grid-template-columns:minmax(0,1fr)}
+  .principles,.offers{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
@@ -169,10 +174,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     </a>
     <div class="intro">
       <h1>We bring the expertise.<br> You make the call.</h1>
-      <p class="lede">Saltmarsh is a technology and AI consultancy for schools and small organizations. Build or buy, advise or create, we fit the way you work and bring 25 years of technology consulting and enablement to the decisions in front of you. We succeed when you save time, save money, or bring in revenue, and you're glad you made the call.</p>
+      <p class="lede">Saltmarsh AI is the outside AI team for growing businesses and colleges. We find where AI pays off, build what's worth building, and get your people using it. We succeed when you cut overhead, win back hours, or bring in revenue.</p>
       <div class="actions">
         <a class="btn" href="#contact">Book an intro call</a>
-        <a class="textlink" href="#work">See the work</a>
+        <a class="textlink" href="#offers">See what we offer</a>
       </div>
     </div>
   </div>
@@ -180,51 +185,74 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
 
 <main>
 
-  <section aria-labelledby="what">
+  <section aria-labelledby="whofor">
     <div class="wrap">
       <div class="intro-row">
-        <h2 id="what">What Saltmarsh does</h2>
-        <p>Some organizations need a tool built. Others need help choosing one, or deciding whether AI is the answer at all. Saltmarsh does both, and the advice never depends on whether there's something to build.</p>
+        <h2 id="whofor">Who we work with</h2>
+        <p>Two kinds of organizations get the most from Saltmarsh. Both need AI that answers from their own content, connects to the systems they already run, and gets used.</p>
+      </div>
+      <ul class="principles">
+        <li><h3>Businesses of 50 to 500 people</h3><p>Big enough that repetitive work adds up, too small to have an AI team of your own. We find the two or three places AI pays off first, then build them.</p></li>
+        <li><h3>Colleges and universities</h3><p>AI enrollment and student-service assistants that answer from your approved content, book calls with the right advisor, and send every lead to your CRM. <a href="#work">See the case study</a>.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="what" style="padding-top:0">
+    <div class="wrap">
+      <div class="intro-row">
+        <h2 id="what">Where AI pays off</h2>
+        <p>Most organizations don't need more AI tools. They need the right two or three, connected to the systems they already run, and a team that uses them.</p>
       </div>
       <ul class="services">
         <li>
-          <h3>Technology and AI decisions</h3>
+          <h3>Cut overhead</h3>
           <div>
-            <p>Independent advice before you commit money or staff time. Whether to build, buy, or wait; whether to have it hosted for you or run it yourself; which vendor fits. Those are your organization's calls, and Saltmarsh helps you make them with clear costs, timelines, and trade-offs. With today's development timelines, a system built around your workflow often costs less and does more than a packaged product, but sometimes buying is the right call, and you'll hear that too.</p>
+            <p>Connect the tools you already pay for so routine steps happen on their own, triggered by real events instead of someone remembering.</p>
             <ul>
-              <li>Build, buy, or a mix: cost and timeline comparison</li>
-              <li>Hosted and managed for you, or run in your own environment</li>
-              <li>Vendor selection, demo questions, and contract review</li>
-              <li>Integration check against the systems you already run</li>
+              <li>Intake, quoting, and invoicing hand-offs</li>
+              <li>Calendar, CRM, and spreadsheet updates</li>
+              <li>Email triage and action-item tracking</li>
             </ul>
           </div>
         </li>
         <li>
-          <h3>AI assistants</h3>
+          <h3>Serve customers and students better</h3>
           <div>
             <p>Chat assistants for your website or your staff that answer from the content you approve, show their source, and hand off to a person when they don't know.</p>
             <ul>
-              <li>Admissions and enrollment questions</li>
+              <li>Customer and prospective-student questions, answered any time</li>
               <li>Internal help desks for policies and procedures</li>
               <li>Booking calls and capturing leads, with consent</li>
             </ul>
           </div>
         </li>
         <li>
-          <h3>Workflow automation</h3>
+          <h3>Decide faster</h3>
           <div>
-            <p>Connect the tools you already pay for so routine steps happen on their own, triggered by real events instead of someone remembering.</p>
+            <p>Briefings built from your own data, so the people who make decisions see what changed and what needs attention without digging for it.</p>
             <ul>
-              <li>Email triage and action-item tracking</li>
-              <li>Calendar, CRM, and spreadsheet hand-offs</li>
-              <li>Daily briefings built from your own data</li>
+              <li>Daily or weekly briefs on sales, pipeline, and operations</li>
+              <li>Exception alerts when something falls outside the usual range</li>
+              <li>Plain-language answers to questions about your own records</li>
             </ul>
           </div>
         </li>
         <li>
-          <h3>Team AI training</h3>
+          <h3>Put routine work on autopilot</h3>
           <div>
-            <p>Hands-on workshops and coaching built on 25 years of corporate learning design, so staff learn AI on their own work, not on toy examples.</p>
+            <p>AI agents that watch a queue or an inbox, act within rules you set, and bring a person in when a decision needs one.</p>
+            <ul>
+              <li>Sorting, routing, and following up on requests</li>
+              <li>Drafting replies and documents for a person to approve</li>
+              <li>Flagging what's late, missing, or at risk before anyone asks</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <h3>Get your team using AI</h3>
+          <div>
+            <p>Hands-on workshops and coaching built on 25 years of corporate learning design, so staff learn AI on their own work, not on toy examples. Often the fastest win is the AI you already pay for.</p>
             <ul>
               <li>Workshop series for whole departments</li>
               <li>Step-by-step setup guides for each person's workflow</li>
@@ -232,6 +260,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
             </ul>
           </div>
         </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="offers" aria-labelledby="offers-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="intro-row">
+        <h2 id="offers-h">How to work with us</h2>
+        <p>Most engagements start with an assessment. The advice never depends on whether there's something to build, and sometimes buying is the right call.</p>
+      </div>
+      <ul class="offers">
+        <li><h3>AI Opportunity Assessment</h3><p>In two to three weeks, a ranked list of where AI will save you time and money, what to build, buy, or skip, and a 90-day plan. Fixed fee, credited toward any build.</p></li>
+        <li><h3>Build and launch</h3><p>A working version on your own content within weeks, tested before every release, with training for your team. Hosted for you, or run in your own environment.</p></li>
+        <li><h3>Fractional AI Lead</h3><p>An experienced AI lead for a few hours a month: your roadmap, vendor decisions, usage policy, and a monthly check-in with leadership, without a full-time hire.</p></li>
       </ul>
     </div>
   </section>
@@ -244,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </div>
       <ul class="principles">
         <li><h3>Answers come from your content</h3><p>If the assistant can't point to an approved source, it says so and offers a person. It never makes up a fact about your organization.</p></li>
-        <li><h3>Privacy is designed in</h3><p>Consent is checked in code, not only in a prompt. Student and customer data stays where your policies say it can live, FERPA included.</p></li>
+        <li><h3>Privacy is designed in</h3><p>Consent is checked in code, not only in a prompt. Student records stay FERPA-compliant, and customer and employee data stays where your policies say it should.</p></li>
         <li><h3>Tested before every release</h3><p>Each tool ships with a set of real questions and expected answers. Accuracy and safety tests have to pass before anything goes live.</p></li>
         <li><h3>You choose who runs it</h3><p>Saltmarsh can host and maintain it for you, or your IT team can run it in your own environment. Either way, greetings, content, and routing are settings your staff change themselves.</p></li>
       </ul>
@@ -258,6 +300,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
           <span class="status">In development, launching 2027</span>
           <h2 id="case">An enrollment assistant for a health-professions university</h2>
           <p class="muted">Prospective students arrive from ads with questions about programs, cost, and schedules, and many want answers before they're ready to talk to anyone. A packaged chatbot couldn't integrate with the university's systems the way they needed, so they chose a build designed around them.</p>
+          <p class="muted">The same pattern works for any business whose team answers the same questions every day.</p>
         </div>
         <dl>
           <div><dt>What it does</dt><dd>Answers prospects' questions from the university's approved content with a source link, learns what program they're considering, and books a call with an admissions advisor.</dd></div>
@@ -274,14 +317,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
           <article>
             <span class="status">In daily use</span>
             <h3>ActionHub</h3>
-            <p>A personal inbox agent that reads incoming email, picks out the messages that need action, and adds them to a to-do list with a priority, the source message, and links to related reference material. Each one is set up for the person who uses it, on their own accounts.</p>
+            <p>A personal inbox agent that reads incoming email, picks out the messages that need action, and adds them to a to-do list with a priority, the source message, and links to related reference material. Each one is set up for the person who uses it, on their own accounts. It's the same approach we use for client intake and follow-up.</p>
             <p class="stack">Built with Zapier, Claude, Supabase, and a web dashboard.</p>
-          </article>
-          <article>
-            <span class="status">Live</span>
-            <h3>Shared career planning</h3>
-            <p>A career plan that students and their coaches work on together. Students build it in a phone-friendly app and share it with their coach, so every meeting starts from the same plan.</p>
-            <p class="stack">Built with a development partner in React and TypeScript, with privacy-first data storage.</p>
           </article>
           <article>
             <span class="status">Live</span>
@@ -304,7 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       <div class="wrap">
         <h2 id="process">How a project runs</h2>
         <ol class="steps">
-          <li><h3>Discover</h3><p>We map the questions and hand-offs eating your team's week, pick the one worth fixing first, and decide whether to build it, buy it, or neither.</p></li>
+          <li><h3>Assess</h3><p>We map the questions, hand-offs, and repetitive work eating your team's week, put a rough cost on each, pick the one worth fixing first, and decide whether to build it, buy it, or neither.</p></li>
           <li><h3>Prototype</h3><p>You see a working version within weeks, on your own content, not a slide.</p></li>
           <li><h3>Pilot</h3><p>Two-week cycles, each ending in a demo, with real users and real feedback.</p></li>
           <li><h3>Run it</h3><p>Saltmarsh hosts and supports it, or your team takes it over with a guide and training. Your call.</p></li>
@@ -318,7 +355,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       <div class="wrap about">
         <h2 id="who">Who you'll work with</h2>
         <div>
-          <p>Saltmarsh is led by Matt Mow. I started in technology consulting at Microsoft and have spent my career since helping organizations like Amazon and Carvana adopt new technology. Today I coach graduate students in analytics and information systems, and I build the AI tools a university career team uses every day.</p>
+          <p>Saltmarsh is led by Matt Mow. I started in technology consulting at Microsoft and have spent my career since helping organizations like Amazon and Carvana adopt new technology. Today I coach graduate students in analytics and information systems, and I build the AI tools a university career team uses every day. Twenty-five years of helping teams adopt new technology means the tools we build get used.</p>
           <p>I lead every engagement myself: I design the product, plan the work, review every change, and stay your main point of contact. When a project needs more hands or deeper expertise, I bring in trusted partners, including developers, data specialists, and fellow consultants, so the team fits the job without adding layers between you and the work.</p>
           <p class="muted">The name comes from the marshes on the edge of the Great Salt Lake: quiet ground where a lot of important work gets done.</p>
         </div>
@@ -330,7 +367,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
     <section id="contact" class="contact" aria-labelledby="talk">
       <div class="wrap">
         <h2 id="talk">You make the call.</h2>
-        <p class="muted">Thirty minutes is enough to lay out your options, what each would cost, and whether anything is worth building. No pitch deck required.</p>
+        <p class="muted">Thirty minutes is enough to find the two or three places AI would pay off first for you, what each would cost, and whether anything is worth building. No pitch deck required.</p>
         <div class="actions">
           <a class="btn" href="mailto:mattmow@outlook.com?subject=Saltmarsh%20AI%20intro%20call">Email to book a call</a>
           <span class="muted">mattmow@outlook.com</span>
