@@ -48,9 +48,11 @@ p{margin:0 0 1rem;max-width:var(--measure)}
 .hero .wrap{position:relative;width:100%;padding-top:1.5rem;padding-bottom:clamp(1rem,3vw,2rem);order:1}
 .mark{display:flex;align-items:center;gap:.6rem;font:400 1.35rem/1 var(--serif);text-decoration:none}
 .mark svg{position:static;width:1.9rem;height:1.9rem}
-.hero .intro{margin-top:clamp(2rem,6vh,4rem);max-width:46rem}
+.hero .intro{margin-top:clamp(2rem,6vh,4rem)}
 .nw{white-space:nowrap}
 .hero h1{text-wrap:wrap;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.02;margin-bottom:1.25rem}
+.hero h1 .line{display:block;text-wrap:balance}
+@media (min-width:48rem){.hero h1 .line{white-space:nowrap}}
 .hero .lede{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;max-width:34rem;margin-bottom:2rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:.7rem 1.35rem;border-radius:999px;background:var(--pickle);color:#fff;font-weight:600;text-decoration:none}
@@ -173,7 +175,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       Saltmarsh AI
     </a>
     <div class="intro">
-      <h1>We bring the expertise.<br> You make the call.</h1>
+      <h1><span class="line">We bring the expertise.</span> <span class="line">You make the call.</span></h1>
       <p class="lede">Saltmarsh AI is the AI team for growing businesses and colleges. We find where AI pays off, build what's worth building, and get your people using it. We succeed when you cut overhead, win back hours, or bring in revenue.</p>
       <div class="actions">
         <a class="btn" href="#contact">Book an intro call</a>
