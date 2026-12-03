@@ -1,10 +1,16 @@
 {
   // Cloudflare Worker that serves the static site in ./public.
-  // Only files in ./public are published; README, CLAUDE.md and this file stay private.
+  // Only files in ./public are published; README, CLAUDE.md, src/, and this file stay private.
   "name": "saltmarshai",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only the contact form runs code; every other path is a plain static file.
+    "run_worker_first": ["/api/*"]
+  },
+  // The contact form hands submissions to the Saltmarsh CRM, which creates a New lead and emails Matt.
+  "services": [{ "binding": "CRM", "service": "saltmarsh-crm", "entrypoint": "Inbound" }]
 }
