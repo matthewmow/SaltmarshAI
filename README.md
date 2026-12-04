@@ -1,6 +1,6 @@
 # Saltmarsh AI website
 
-The public site for Saltmarsh AI, a technology and AI consultancy for growing businesses (50 to 500 people) and colleges. Live at https://saltmarshai.com once the domain is connected.
+The public site for Saltmarsh AI, an AI services firm for growing businesses (20 to 200 people) and colleges. Live at https://saltmarshai.com once the domain is connected.
 
 ## How it's built
 
