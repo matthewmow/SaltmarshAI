@@ -4,7 +4,7 @@ The public site for Saltmarsh AI, an AI services firm for growing businesses (20
 
 ## How it's built
 
-- Plain static pages in `public/`: `index.html` (home), `workshops.html` (/workshops), and `book.html` (/book). They share `site.css`. No build step, no framework.
+- Plain static pages in `public/`: `index.html` (home), `businesses.html`, `colleges.html`, `workshops.html`, `about.html`, and `book.html` (/book). Cloudflare serves each at its name without `.html`. They share `site.css`. No build step, no framework.
 - The header and footer are copied into each page, so a nav change means editing every `.html` file.
 - `/api/contact` (src/worker.js) sends the home and /book forms to the CRM. The /book form's extra answers (role, interest, how they heard) go at the top of the message.
 - Fonts come from Google Fonts. The marsh scene in the header is drawn in the page with SVG and a short script.

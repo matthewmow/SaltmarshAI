@@ -163,3 +163,14 @@ footer nav a:hover{text-decoration:underline}
 .offers-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1000px){.offers-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.offers-4{grid-template-columns:minmax(0,1fr)}}
+
+/* Home: two doors, one per kind of client */
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin:0;padding:0;list-style:none}
+.doors li{background:#fff;border:1px solid var(--rule);border-top:4px solid var(--marsh);border-radius:14px;padding:1.75rem}
+.doors h3{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-bottom:.6rem}
+.doors p{color:var(--muted)}
+.door-note{margin:1.75rem 0 0;max-width:none;color:var(--muted)}
+.offers.short p{font-size:1rem}
+.strip.one{display:block}
+.strip.one article{border-top:0;padding-top:0;background:none;border:0}
+@media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}}

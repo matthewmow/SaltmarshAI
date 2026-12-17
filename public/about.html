@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Matt Mow and Saltmarsh AI | Saltmarsh AI</title>
+<meta name="description" content="Saltmarsh AI is led by Matt Mow, who has spent 25 years helping organizations adopt new technology. Salt Lake City, Utah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="page-head">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="mark" href="/" aria-label="Saltmarsh AI home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#23463F"/><path d="M6 21 C10 19 13 22 16 20 C19 18 22 21 26 19" stroke="#CFE3DF" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 20 L10 11 M15 20 L16 8 M19 19 L21 12" stroke="#C9B86A" stroke-width="2" stroke-linecap="round"/></svg>
+        Saltmarsh AI
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="/businesses">Businesses</a>
+        <a href="/colleges">Colleges</a>
+        <a href="/workshops">Workshops</a>
+        <a href="/about" aria-current="page">About</a>
+        <a class="btn" href="/book">Book a call</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <h1>Who you'll work with.</h1>
+      <p class="lede">Saltmarsh AI is a small firm in Salt Lake City, led by Matt Mow, with trusted partners who join when a project needs them.</p>
+      <div class="actions">
+        <a class="btn" href="/book">Book a call</a>
+        <a class="textlink" href="#work">See more of the work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="matt-h">
+    <div class="wrap about">
+      <h2 id="matt-h">Matt Mow, Founder and Principal</h2>
+      <div>
+        <p>I started in technology consulting at Microsoft and have spent my career since helping organizations like Amazon and Carvana adopt new technology. Today I coach graduate students in analytics and information systems, and I build the AI tools a university career team uses every day. Twenty-five years of helping teams adopt new technology means the tools we build get used.</p>
+        <p>I lead every engagement myself: I design what we build, plan the work, review every change, and stay your main point of contact. When a project needs more hands or deeper expertise, I bring in trusted partners, including developers, data specialists, and fellow consultants, so the team fits the job without adding layers between you and the work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="name-h" style="padding-top:0">
+    <div class="wrap about">
+      <h2 id="name-h">The name</h2>
+      <div>
+        <p>It comes from the marshes on the edge of the Great Salt Lake: quiet ground where a lot of important work gets done.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <section id="work" class="more" aria-labelledby="more" style="padding-top:clamp(3.5rem,8vw,6.5rem)">
+      <div class="wrap">
+        <h2 id="more">More of the work</h2>
+        <div class="strip" id="strip" tabindex="0" aria-label="More projects, scroll sideways on a phone">
+          <article>
+            <span class="status">In daily use</span>
+            <h3>ActionHub</h3>
+            <p>A personal inbox agent that reads incoming email, picks out the messages that need action, and adds them to a to-do list with a priority, the source message, and links to related reference material. Each one is set up for the person who uses it, on their own accounts. It's the same approach we use for client intake and follow-up.</p>
+            <p class="stack">Built with Zapier, Claude, Supabase, and a web dashboard.</p>
+          </article>
+          <article>
+            <span class="status">Live</span>
+            <h3>HiddenCluck</h3>
+            <p>A real-world scavenger hunt with more than 300 chickens hidden across the US, India, Italy, and the UK, built and run end to end: custom domain, database, live maps, and nightly backups. <a href="https://hiddencluck.fun">Visit hiddencluck.fun</a></p>
+            <p class="stack">Built on Cloudflare, Supabase, and Leaflet maps.</p>
+          </article>
+        </div>
+        <div class="strip-nav">
+          <button type="button" data-dir="-1">Previous</button>
+          <button type="button" data-dir="1">Next</button>
+        </div>
+        <p class="muted" style="margin-top:1.5rem">For a client example, see the <a href="/colleges#case">enrollment assistant case study</a>.</p>
+      </div>
+    </section>
+    <hr class="divider">
+    <section class="contact" aria-labelledby="talk">
+      <div class="wrap about">
+        <h2 id="talk">You make the call.</h2>
+        <div>
+          <p class="muted">Tell me a little about what you're working on and I'll reply by email to set up a time.</p>
+          <div class="actions"><a class="btn" href="/book">Book a call</a><a class="textlink" href="mailto:matt@saltmarshai.com">matt@saltmarshai.com</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Saltmarsh AI LLC, Salt Lake City, Utah</span>
+    <nav aria-label="Footer">
+      <a href="/businesses">Businesses</a>
+      <a href="/colleges">Colleges</a>
+      <a href="/workshops">Workshops</a>
+      <a href="/about">About</a>
+      <a href="/book">Book a call</a>
+      <a href="mailto:matt@saltmarshai.com">matt@saltmarshai.com</a>
+    </nav>
+    <span>Built with Claude Code</span>
+  </div>
+</footer>
+<script>
+{
+  // Phone-width project strip: Previous and Next buttons, plus arrow keys.
+  const strip = document.getElementById('strip');
+  const step = dir => {
+    const card = strip.querySelector('article');
+    strip.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' });
+  };
+  document.querySelectorAll('.strip-nav button').forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
+  strip.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+}
+</script>
+</body>
+</html>
