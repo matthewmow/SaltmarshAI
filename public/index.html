@@ -3,146 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saltmarsh AI</title>
-<meta name="description" content="Saltmarsh AI helps growing businesses and colleges find where AI pays off: workflow automation, AI assistants and agents, enrollment assistants, team training, and fractional AI leadership. Salt Lake City, Utah.">
+<title>Saltmarsh AI: AI workshops, assessments, and builds for growing businesses</title>
+<meta name="description" content="Saltmarsh AI helps growing businesses and colleges find where AI pays off: workflow automation, AI assistants and agents, enrollment assistants, hands-on AI workshops for teams, and fractional AI leadership. Salt Lake City, Utah.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-/*
-  VOICE: calm, plain, practical. A small studio that answers its own email.
-  IDEA: the marshes on the edge of the Great Salt Lake: quiet, working ground where a lot is happening.
-  PICTURE: a layered marsh scene under a wide sky, red pickleweed in the foreground, a tidal channel running to the mountains.
-  COLOUR and TYPE: salt white, marsh green, grass gold, brine blue, pickleweed red as the one sharp accent; Young Serif headings, Figtree text.
-  LAYOUT: full-bleed landscape hero, a calm salt-white middle, then the marsh-green band carries the case study through to the footer.
-*/
-:root{
-  color-scheme:light;
-  --salt:#F7F7F2;
-  --ink:#18231F;
-  --marsh:#23463F;
-  --grass:#8C9A4E;
-  --brine:#CFE3DF;
-  --pickle:#B23A48;
-  --muted:#55625B;
-  --rule:#DDE3DC;
-  --serif:"Young Serif", Georgia, "Times New Roman", serif;
-  --sans:Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --measure:36rem;
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--salt);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);overflow-x:clip}
-a{color:inherit;text-decoration-color:var(--pickle);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:3px}
-:focus-visible{outline:3px solid var(--pickle);outline-offset:3px;border-radius:3px}
-.wrap{max-width:72rem;margin:0 auto;padding:0 max(5vw,1.25rem)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
-h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.08;margin-bottom:1.25rem}
-h3{font-size:1.35rem;line-height:1.2;margin-bottom:.4rem}
-p{margin:0 0 1rem;max-width:var(--measure)}
-
-/* Hero */
-.hero{position:relative;display:flex;flex-direction:column;background:linear-gradient(#F7F7F2,#EFF4F0)}
-.hero .land{display:block;width:100%;height:clamp(230px,30vw,460px);order:2}
-.hero .wrap{position:relative;width:100%;padding-top:1.5rem;padding-bottom:clamp(1rem,3vw,2rem);order:1}
-.mark{display:flex;align-items:center;gap:.6rem;font:400 1.35rem/1 var(--serif);text-decoration:none}
-.mark svg{position:static;width:1.9rem;height:1.9rem}
-.hero .intro{margin-top:clamp(2rem,6vh,4rem)}
-.nw{white-space:nowrap}
-.hero h1{text-wrap:wrap;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1.02;margin-bottom:1.25rem}
-.hero h1 .line{display:block;text-wrap:balance}
-@media (min-width:48rem){.hero h1 .line{white-space:nowrap}}
-.hero .lede{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.5;max-width:34rem;margin-bottom:2rem}
-.actions{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center}
-.btn{display:inline-flex;align-items:center;min-height:2.9rem;padding:.7rem 1.35rem;border-radius:999px;background:var(--pickle);color:#fff;font-weight:600;text-decoration:none}
-.btn:hover{background:#9A2F3D}
-.textlink{font-weight:600}
-
-section{padding:clamp(3.5rem,8vw,6.5rem) 0}
-.intro-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem 4rem;align-items:start;margin-bottom:2.5rem}
-.intro-row p{color:var(--muted);margin-top:.6rem}
-
-/* Services: a ruled list, not cards */
-.services{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.services li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.5rem 4rem;padding:1.75rem 0;border-bottom:1px solid var(--rule)}
-.services ul{margin:.25rem 0 0;padding-left:1.1rem;color:var(--muted)}
-.services ul li{display:list-item;padding:0;border:0;margin:0 0 .3rem}
-
-/* Offers */
-.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:0;padding:0;list-style:none}
-.offers li{border-top:3px solid var(--pickle);padding-top:1rem}
-.offers p{color:var(--muted);margin:0}
-
-/* Principles */
-.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 4rem;margin:0;padding:0;list-style:none}
-.principles li{padding-left:1.25rem;border-left:3px solid var(--grass)}
-.principles p{color:var(--muted);margin:0}
-
-/* Marsh band: case study, process, about, contact */
-.band{background:var(--marsh);color:#EEF3EE}
-.band a{text-decoration-color:#E58A95}
-.band .muted{color:#B9CBC3}
-.case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem 4rem;align-items:start}
-.status{display:inline-flex;align-items:center;gap:.5rem;font-size:.95rem;color:#B9CBC3;margin-bottom:1rem}
-.status::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--brine)}
-.case dl{margin:0;display:grid;gap:1.25rem}
-.case dt{font-family:var(--serif);font-size:1.15rem;margin-bottom:.2rem;color:#fff}
-.case dd{margin:0;color:#C9D8D1}
-
-.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem}
-.steps li{counter-increment:s;border-top:1px solid rgba(238,243,238,.35);padding-top:1rem}
-.steps li::before{content:counter(s);display:block;font:400 2.2rem/1 var(--serif);color:#E58A95;margin-bottom:.75rem}
-.steps p{color:#C9D8D1;margin:0}
-
-.divider{border:0;border-top:1px solid rgba(238,243,238,.2);margin:0}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:1rem 4rem}
-.contact{text-align:left}
-.contact .btn{background:#E58A95;color:var(--ink)}
-.contact .btn:hover{background:#F0A3AC}
-.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:2rem 4rem;align-items:start}
-.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 1.25rem}
-.cform label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem;color:#EEF3EE}
-.cform .full{grid-column:1/-1}
-.cform input,.cform select,.cform textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:#F7F7F2;border:2px solid transparent;border-radius:12px;padding:.7rem .85rem}
-.cform textarea{resize:vertical;min-height:8rem}
-.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:#E58A95}
-.cform button{border:0;cursor:pointer;font:inherit;font-weight:600}
-.cform button[disabled]{opacity:.6;cursor:wait}
-.cform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-msg{margin:0;font-weight:600}
-.form-msg.err{color:#F0A3AC}
-@media (max-width:48rem){.contact-grid{grid-template-columns:minmax(0,1fr)}.cform{grid-template-columns:minmax(0,1fr)}}
-/* More work: three columns on laptops, a swipeable strip on phones */
-.more{padding-top:0}
-.more h2{font-size:clamp(1.6rem,3vw,2.1rem)}
-.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem}
-.strip article{border-top:1px solid rgba(238,243,238,.35);padding-top:1.25rem}
-.strip h3{color:#fff}
-.strip p{color:#C9D8D1;margin-bottom:.75rem}
-.strip .stack{font-size:.95rem;color:#9FB5AC;margin-bottom:0}
-.strip-nav{display:none}
-@media (max-width:760px){
-  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.5rem;scrollbar-width:none}
-  .strip::-webkit-scrollbar{display:none}
-  .strip article{flex:0 0 86%;scroll-snap-align:start;background:rgba(255,255,255,.06);border:1px solid rgba(238,243,238,.18);border-radius:14px;padding:1.25rem}
-  .strip-nav{display:flex;gap:.75rem;margin-top:1rem}
-  .strip-nav button{min-height:44px;padding:0 1.2rem;border-radius:999px;border:1px solid rgba(238,243,238,.45);background:transparent;color:#EEF3EE;font:600 1rem var(--sans);cursor:pointer}
-}
-footer{background:var(--marsh);color:#9FB5AC;font-size:.9rem;padding:0 0 2.5rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;border-top:1px solid rgba(238,243,238,.2);padding-top:1.5rem}
-
-@media (max-width:760px){
-  .intro-row,.services li,.case,.about{grid-template-columns:minmax(0,1fr)}
-  .principles,.offers{grid-template-columns:minmax(0,1fr)}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:no-preference){
-  #blades{opacity:0;transform:translateY(12px);animation:grow 1.4s .2s ease-out forwards}
-  @keyframes grow{to{opacity:1;transform:none}}
-}
-</style>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
 
@@ -164,277 +30,150 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
       </linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="l-mtn">
     <!-- Wasatch Front, far off -->
     <path d="M0 560 L90 530 L170 548 L260 500 L330 520 L410 470 L480 498 L560 455 L640 490 L720 462 L800 505 L880 478 L960 520 L1040 486 L1130 515 L1210 470 L1290 500 L1370 458 L1450 492 L1530 470 L1600 488 L1600 600 L0 600Z" fill="#C5D7D2"/>
     <path d="M0 585 L120 565 L240 578 L380 556 L520 574 L680 552 L820 576 L980 558 L1120 578 L1280 560 L1440 576 L1600 562 L1600 610 L0 610Z" fill="#B3CAC4"/>
+    </g>
+    <g id="l-water">
     <!-- open water of the lake -->
     <rect y="596" width="1600" height="40" fill="url(#water)"/>
     <path d="M140 612 H330 M520 606 H640 M900 618 H1120 M1300 609 H1450" stroke="#F4F8F6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="l-far">
     <!-- far marsh -->
     <path d="M0 628 C200 618 380 636 560 626 C760 615 940 640 1140 628 C1320 618 1460 634 1600 624 L1600 700 L0 700Z" fill="#A9B06E"/>
+    </g>
+    <g id="l-mid">
     <!-- middle marsh -->
     <path d="M0 668 C180 650 330 676 520 660 C720 644 900 678 1110 662 C1300 648 1450 672 1600 658 L1600 780 L0 780Z" fill="#8C9A4E"/>
+    </g>
+    <g id="l-near">
     <!-- near marsh -->
     <path d="M0 760 C160 744 300 770 500 752 C640 740 760 762 860 758 C1000 752 1140 770 1300 750 C1440 734 1520 756 1600 748 L1600 900 L0 900Z" fill="url(#near)"/>
+    </g>
+    <g id="l-chan">
     <!-- tidal channel winding back toward the lake -->
     <path d="M760 900 C700 840 860 800 820 760 C780 722 640 720 700 690 C750 666 900 676 880 652 C866 636 820 634 840 626 L862 626 C852 636 902 640 910 654 C930 684 790 690 760 702 C720 720 860 730 900 762 C950 804 820 850 900 900Z" fill="url(#water)"/>
+    </g>
+    <g id="l-plants">
     <g id="pickle"></g>
     <g id="blades"></g>
+    </g>
   </svg>
 
   <div class="wrap">
-    <a class="mark" href="#top" id="top" aria-label="Saltmarsh AI home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#23463F"/><path d="M6 21 C10 19 13 22 16 20 C19 18 22 21 26 19" stroke="#CFE3DF" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 20 L10 11 M15 20 L16 8 M19 19 L21 12" stroke="#C9B86A" stroke-width="2" stroke-linecap="round"/></svg>
-      Saltmarsh AI
-    </a>
+    <div class="topbar">
+      <a class="mark" href="#top" id="top" aria-label="Saltmarsh AI home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#23463F"/><path d="M6 21 C10 19 13 22 16 20 C19 18 22 21 26 19" stroke="#CFE3DF" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 20 L10 11 M15 20 L16 8 M19 19 L21 12" stroke="#C9B86A" stroke-width="2" stroke-linecap="round"/></svg>
+        Saltmarsh AI
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="/businesses">Businesses</a>
+        <a href="/colleges">Colleges</a>
+        <a href="/workshops">Workshops</a>
+        <a href="/about">About</a>
+        <a class="btn" href="/book">Book a call</a>
+      </nav>
+    </div>
     <div class="intro">
       <h1><span class="line">We bring the expertise.</span> <span class="line">You make the call.</span></h1>
-      <p class="lede">Saltmarsh AI is the AI team for growing businesses and colleges. We find where AI pays off, build what's worth building, and get your people using it. We succeed when you cut overhead, win back hours, or bring in revenue.</p>
+      <p class="lede">Saltmarsh AI is the AI team for growing businesses and colleges. We find where AI pays off, build what's worth building, and get your people using it.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Book an intro call</a>
-        <a class="textlink" href="#offers">See what we offer</a>
+        <a class="btn" href="/book">Book a call</a>
+        <a class="textlink" href="#whofor">See how we help</a>
       </div>
     </div>
   </div>
 </header>
-
 <main>
-
-  <section aria-labelledby="whofor">
+  <section id="whofor" aria-labelledby="whofor-h">
     <div class="wrap">
       <div class="intro-row">
-        <h2 id="whofor">Who we work with</h2>
-        <p>Two kinds of organizations get the most from Saltmarsh. Both need AI that answers from their own content, connects to the systems they already run, and gets used.</p>
+        <h2 id="whofor-h">Who we work with</h2>
+        <p>Two kinds of organizations get the most from Saltmarsh. Pick the one that sounds like you.</p>
       </div>
-      <ul class="principles">
-        <li><h3>Businesses of 50 to 500 people</h3><p>Big enough that repetitive work adds up, too small to have an AI team of your own. We find the two or three places AI pays off first, then build them.</p></li>
-        <li><h3>Colleges and universities</h3><p>AI enrollment and student-service assistants that answer from your approved content, book calls with the right advisor, and send every lead to your CRM. <a href="#work">See the case study</a>.</p></li>
+      <ul class="doors">
+        <li>
+          <h3>Businesses of 20 to 200 people</h3>
+          <p>Big enough that repetitive work adds up, too small to have an AI team of your own. We find the two or three places AI pays off first, then build them.</p>
+          <a class="textlink" href="/businesses">How we help businesses</a>
+        </li>
+        <li>
+          <h3>Small private colleges</h3>
+          <p>Enrollment and student-service assistants that answer from your approved content, book calls with the right advisor, and send every lead to your CRM.</p>
+          <a class="textlink" href="/colleges">How we help colleges</a>
+        </li>
       </ul>
+      <p class="door-note">Want your team comfortable with AI first? A hands-on half-day workshop is often the fastest start. <a class="textlink" href="/workshops">See the workshop</a></p>
     </div>
   </section>
 
-  <section aria-labelledby="what" style="padding-top:0">
+  <section aria-labelledby="start-h" style="padding-top:0">
     <div class="wrap">
       <div class="intro-row">
-        <h2 id="what">Where AI pays off</h2>
-        <p>Most organizations don't need more AI tools. They need the right two or three, connected to the systems they already run, and a team that uses them.</p>
+        <h2 id="start-h">Ways to start</h2>
+        <p>Many teams start with a workshop or an assessment. The advice never depends on whether there's something to build.</p>
       </div>
-      <ul class="services">
-        <li>
-          <h3>Cut overhead</h3>
-          <div>
-            <p>Connect the tools you already pay for so routine steps happen on their own, triggered by real events instead of someone remembering.</p>
-            <ul>
-              <li>Intake, quoting, and invoicing hand-offs</li>
-              <li>Calendar, CRM, and spreadsheet updates</li>
-              <li>Email triage and action-item tracking</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Serve customers and students better</h3>
-          <div>
-            <p>Chat assistants for your website or your staff that answer from the content you approve, show their source, and hand off to a person when they don't know.</p>
-            <ul>
-              <li>Customer and prospective-student questions, answered any time</li>
-              <li>Internal help desks for policies and procedures</li>
-              <li>Booking calls and capturing leads, with consent</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Decide faster</h3>
-          <div>
-            <p>Briefings built from your own data, so the people who make decisions see what changed and what needs attention without digging for it.</p>
-            <ul>
-              <li>Daily or weekly briefs on sales, pipeline, and operations</li>
-              <li>Exception alerts when something falls outside the usual range</li>
-              <li>Plain-language answers to questions about your own records</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Put routine work on autopilot</h3>
-          <div>
-            <p>AI agents that watch a queue or an inbox, act within rules you set, and bring a person in when a decision needs one.</p>
-            <ul>
-              <li>Sorting, routing, and following up on requests</li>
-              <li>Drafting replies and documents for a person to approve</li>
-              <li>Flagging what's late, missing, or at risk before anyone asks</li>
-            </ul>
-          </div>
-        </li>
-        <li>
-          <h3>Get your team using AI</h3>
-          <div>
-            <p>Hands-on workshops and coaching built on 25 years of corporate learning design, so staff learn AI on their own work, not on toy examples. Often the fastest win is the AI you already pay for.</p>
-            <ul>
-              <li>Workshop series for whole departments</li>
-              <li>Step-by-step setup guides for each person's workflow</li>
-              <li>Responsible-use guidelines your leaders can sign off on</li>
-            </ul>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="offers" aria-labelledby="offers-h" style="padding-top:0">
-    <div class="wrap">
-      <div class="intro-row">
-        <h2 id="offers-h">How to work with us</h2>
-        <p>Most engagements start with an assessment. The advice never depends on whether there's something to build, and sometimes buying is the right call.</p>
-      </div>
-      <ul class="offers">
-        <li><h3>AI Opportunity Assessment</h3><p>In two to three weeks, a ranked list of where AI will save you time and money, what to build, buy, or skip, and a 90-day plan. Fixed fee, credited toward any build.</p></li>
-        <li><h3>Build and launch</h3><p>A working version on your own content within weeks, tested before every release, with training for your team. Hosted for you, or run in your own environment.</p></li>
-        <li><h3>Fractional AI Lead</h3><p>An experienced AI lead for a few hours a month: your roadmap, vendor decisions, usage policy, and a monthly check-in with leadership, without a full-time hire.</p></li>
-      </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="how" style="padding-top:0">
-    <div class="wrap">
-      <div class="intro-row">
-        <h2 id="how">How it gets built</h2>
-        <p>The same rules apply to every project, because they're what make people willing to rely on an AI tool.</p>
-      </div>
-      <ul class="principles">
-        <li><h3>Answers come from your content</h3><p>If the assistant can't point to an approved source, it says so and offers a person. It never makes up a fact about your organization.</p></li>
-        <li><h3>Privacy is designed in</h3><p>Consent is checked in code, not only in a prompt. Student records stay FERPA-compliant, and customer and employee data stays where your policies say it should.</p></li>
-        <li><h3>Tested before every release</h3><p>Each tool ships with a set of real questions and expected answers. Accuracy and safety tests have to pass before anything goes live.</p></li>
-        <li><h3>You choose who runs it</h3><p>Saltmarsh can host and maintain it for you, or your IT team can run it in your own environment. Either way, greetings, content, and routing are settings your staff change themselves.</p></li>
+      <ul class="offers offers-4 short">
+        <li><h3>Team AI workshop</h3><p>Staff use AI on their own work for a half day.</p></li>
+        <li><h3>AI Opportunity Assessment</h3><p>A ranked list of where AI pays off and a 90-day plan.</p></li>
+        <li><h3>Build and launch</h3><p>A working tool on your content, hosted for you or run by your team.</p></li>
+        <li><h3>Fractional AI Lead</h3><p>An experienced AI lead for a few hours a month.</p></li>
       </ul>
     </div>
   </section>
 
   <div class="band">
-    <section id="work" aria-labelledby="case">
+    <section aria-labelledby="proof-h">
       <div class="wrap case">
         <div>
           <span class="status">In development, launching 2027</span>
-          <h2 id="case">An enrollment assistant for a health-professions university</h2>
-          <p class="muted">Prospective students arrive from ads with questions about programs, cost, and schedules, and many want answers before they're ready to talk to anyone. A packaged chatbot couldn't integrate with the university's systems the way they needed, so they chose a build designed around them.</p>
-          <p class="muted">The same pattern works for any business whose team answers the same questions every day.</p>
+          <h2 id="proof-h">An enrollment assistant for a health-professions university</h2>
         </div>
-        <dl>
-          <div><dt>What it does</dt><dd>Answers prospects' questions from the university's approved content with a source link, learns what program they're considering, and books a call with an admissions advisor.</dd></div>
-          <div><dt>What staff get</dt><dd>An admin portal with leads, transcripts, and the questions prospects ask most, plus settings they manage themselves.</dd></div>
-          <div><dt>How it's held to account</dt><dd>It always says it's an AI, never promises admission or aid, and must pass automated accuracy and safety tests before each release.</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="more" aria-labelledby="more">
-      <div class="wrap">
-        <h2 id="more">More of the work</h2>
-        <div class="strip" id="strip" tabindex="0" aria-label="More projects, scroll sideways on a phone">
-          <article>
-            <span class="status">In daily use</span>
-            <h3>ActionHub</h3>
-            <p>A personal inbox agent that reads incoming email, picks out the messages that need action, and adds them to a to-do list with a priority, the source message, and links to related reference material. Each one is set up for the person who uses it, on their own accounts. It's the same approach we use for client intake and follow-up.</p>
-            <p class="stack">Built with Zapier, Claude, Supabase, and a web dashboard.</p>
-          </article>
-          <article>
-            <span class="status">Live</span>
-            <h3>HiddenCluck</h3>
-            <p>A real-world scavenger hunt with more than 300 chickens hidden across the US, India, Italy, and the UK, built and run end to end: custom domain, database, live maps, and nightly backups. <a href="https://hiddencluck.fun">Visit hiddencluck.fun</a></p>
-            <p class="stack">Built on Cloudflare, Supabase, and Leaflet maps.</p>
-          </article>
-        </div>
-        <div class="strip-nav">
-          <button type="button" data-dir="-1">Previous</button>
-          <button type="button" data-dir="1">Next</button>
+        <div>
+          <p class="muted">It answers prospective students from approved content, shows its source, and books a call with an admissions advisor. The same pattern works for any business whose team answers the same questions every day.</p>
+          <a class="textlink" href="/colleges#case">Read the case study</a>
         </div>
       </div>
     </section>
-
-
     <hr class="divider">
-
-    <section aria-labelledby="process">
-      <div class="wrap">
-        <h2 id="process">How a project runs</h2>
-        <ol class="steps">
-          <li><h3>Assess</h3><p>We map the questions, hand-offs, and repetitive work eating your team's week, put a rough cost on each, pick the one worth fixing first, and decide whether to build it, buy it, or neither.</p></li>
-          <li><h3>Prototype</h3><p>You see a working version within weeks, on your own content, not a slide.</p></li>
-          <li><h3>Pilot</h3><p>Two-week cycles, each ending in a demo, with real users and real feedback.</p></li>
-          <li><h3>Run it</h3><p>Saltmarsh hosts and supports it, or your team takes it over with a guide and training. Your call.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <hr class="divider">
-
     <section aria-labelledby="who">
       <div class="wrap about">
         <h2 id="who">Who you'll work with</h2>
         <div>
-          <p>Saltmarsh is led by Matt Mow. I started in technology consulting at Microsoft and have spent my career since helping organizations like Amazon and Carvana adopt new technology. Today I coach graduate students in analytics and information systems, and I build the AI tools a university career team uses every day. Twenty-five years of helping teams adopt new technology means the tools we build get used.</p>
-          <p>I lead every engagement myself: I design the product, plan the work, review every change, and stay your main point of contact. When a project needs more hands or deeper expertise, I bring in trusted partners, including developers, data specialists, and fellow consultants, so the team fits the job without adding layers between you and the work.</p>
-          <p class="muted">The name comes from the marshes on the edge of the Great Salt Lake: quiet ground where a lot of important work gets done.</p>
+          <p>Saltmarsh is led by Matt Mow, who started in technology consulting at Microsoft and has spent 25 years since helping organizations like Amazon and Carvana adopt new technology. He leads every engagement himself and brings in trusted partners when a project needs more hands.</p>
+          <a class="textlink" href="/about">More about Matt</a>
         </div>
       </div>
     </section>
-
     <hr class="divider">
-
-    <section id="contact" class="contact" aria-labelledby="talk">
-      <div class="wrap">
-        <div class="contact-grid">
-          <div>
-            <h2 id="talk">You make the call.</h2>
-            <p class="muted">Thirty minutes is enough to find the two or three places AI would pay off first for you, what each would cost, and whether anything is worth building. No pitch deck required.</p>
-            <p class="muted">Tell me a little about what you're working on and I'll reply by email to set up a time. Or write to <a href="mailto:matt@saltmarshai.com?subject=Saltmarsh%20AI%20intro%20call">matt@saltmarshai.com</a>.</p>
-          </div>
-          <form class="cform" id="cform" method="post" action="/api/contact">
-            <label>Your name<input name="name" autocomplete="name" required maxlength="160"></label>
-            <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-            <label>Company or school<input name="company" autocomplete="organization" maxlength="160"></label>
-            <label>You're with a<select name="segment"><option value="business">Business</option><option value="college">College or university</option></select></label>
-            <label class="full">What should we look at?<textarea name="message" required maxlength="4000" placeholder="A task that eats your team's time, a question about AI, or anything else."></textarea></label>
-            <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-            <input type="hidden" name="elapsed" value="">
-            <div class="actions full">
-              <button class="btn" type="submit">Send</button>
-              <p class="form-msg" id="cform-msg" role="status" aria-live="polite"></p>
-            </div>
-          </form>
+    <section class="contact" aria-labelledby="talk">
+      <div class="wrap about">
+        <h2 id="talk">You make the call.</h2>
+        <div>
+          <p class="muted">Thirty minutes is enough to find the two or three places AI would pay off first for you, what each would cost, and whether anything is worth building. No pitch deck required.</p>
+          <div class="actions"><a class="btn" href="/book">Book a call</a><a class="textlink" href="mailto:matt@saltmarshai.com">matt@saltmarshai.com</a></div>
         </div>
       </div>
     </section>
   </div>
 </main>
-
 <footer>
   <div class="wrap">
     <span>Saltmarsh AI LLC, Salt Lake City, Utah</span>
+    <nav aria-label="Footer">
+      <a href="/businesses">Businesses</a>
+      <a href="/colleges">Colleges</a>
+      <a href="/workshops">Workshops</a>
+      <a href="/about">About</a>
+      <a href="/book">Book a call</a>
+      <a href="mailto:matt@saltmarshai.com">matt@saltmarshai.com</a>
+    </nav>
     <span>Built with Claude Code</span>
   </div>
 </footer>
-
 <script>
-{
-  // Contact form: sends in the background and shows the result in place.
-  const f = document.getElementById('cform'), msg = document.getElementById('cform-msg'), t0 = Date.now();
-  const show = (text, err) => { msg.textContent = text; msg.className = 'form-msg' + (err ? ' err' : ''); };
-  const sent = new URLSearchParams(location.search).get('sent');
-  if (sent === '1') show('Thanks. Your note is on its way, and Matt will reply by email.');
-  if (sent === '0') show('That didn\'t go through. Please email matt@saltmarshai.com.', true);
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    f.elements.elapsed.value = Date.now() - t0;
-    const btn = f.querySelector('button'); btn.disabled = true; show('Sending...');
-    try {
-      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(f))) });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || 'That didn\'t go through. Please email matt@saltmarshai.com.');
-      f.reset(); show('Thanks. Your note is on its way, and Matt will reply by email.');
-    } catch (err) { show(err.message, true); }
-    btn.disabled = false;
-  });
-}
 {
   // Marsh grass: a few hundred thin blades along the near bank, seeded so the scene is the same on every visit.
   const g = document.getElementById('blades');
@@ -470,17 +209,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem
   pk.innerHTML = p;
 }
 {
-  // Phone-width project strip: Previous and Next buttons, plus arrow keys.
-  const strip = document.getElementById('strip');
-  const step = dir => {
-    const card = strip.querySelector('article');
-    strip.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' });
+  // Parallax: as the page scrolls, far layers sink slower than near ones and the grass grows,
+  // so it feels like stepping down into the marsh. Off for people who ask for less motion.
+  const land = document.querySelector('.hero .land');
+  const layers = [['l-mtn', 140, 0], ['l-water', 105, 0], ['l-far', 75, 0], ['l-mid', 40, .06], ['l-near', 0, .22], ['l-plants', 0, .22]]
+    .map(([id, drop, grow]) => [document.getElementById(id), drop, grow]);
+  const chan = document.getElementById('l-chan');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+  const draw = () => {
+    queued = false;
+    const r = land.getBoundingClientRect();
+    // 0 at the top of the page, 1 once the scene has scrolled out of view.
+    const t = still.matches ? 0 : Math.min(1, Math.max(0, scrollY / (r.bottom + scrollY)));
+    // The channel stays joined to the lake: its far end sinks with the water while its near end stays put.
+    const kx = 1 + .22 * t, sy = (274 - 105 * t) / 274;
+    chan.setAttribute('transform', `translate(${800 - 800 * kx} ${900 - 900 * sy}) scale(${kx} ${sy})`);
+    for (const [g, drop, grow] of layers) {
+      const k = 1 + grow * t;
+      // Grow from the bottom centre of the scene (800, 900 in its own units).
+      g.setAttribute('transform', `translate(${800 - 800 * k} ${drop * t + 900 - 900 * k}) scale(${k})`);
+    }
   };
-  document.querySelectorAll('.strip-nav button').forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
-  strip.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
-  });
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  still.addEventListener('change', ask);
+  draw();
 }
 </script>
 </body>

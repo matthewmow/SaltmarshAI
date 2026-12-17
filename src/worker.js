@@ -24,8 +24,10 @@ async function contact(request, env, url) {
   let d;
   try { d = isForm ? Object.fromEntries(await request.formData()) : await request.json(); }
   catch { return json({ error: 'Please try again.' }, 400); }
+  // Without JavaScript, send people back to the page they came from (home or /book).
+  const back = d.page === '/book' ? '/book' : '/';
   const done = (ok, error, status = 200) => isForm
-    ? Response.redirect(`${url.origin}/?sent=${ok ? 1 : 0}#contact`, 303)
+    ? Response.redirect(`${url.origin}${back}?sent=${ok ? 1 : 0}#contact`, 303)
     : json(ok ? { ok: true } : { error }, status);
 
   // Bots fill in the hidden "website" field and submit instantly; quietly accept and drop those.
@@ -33,9 +35,17 @@ async function contact(request, env, url) {
 
   if (!env.CRM) return done(false, 'The form is down right now. Please email matt@saltmarshai.com.', 503);
   const field = (k, max) => String(d[k] ?? '').trim().slice(0, max);
+  // The /book form asks a few more questions. The CRM takes one message, so they go on top of it.
+  const INTEREST = { workshop: 'Team AI workshop', assessment: 'AI Opportunity Assessment', build: 'Building something', fractional: 'Fractional AI Lead' };
+  const extra = [
+    field('role', 120) && `Role: ${field('role', 120)}`,
+    INTEREST[d.interest] && `Interested in: ${INTEREST[d.interest]}`,
+    field('heard', 40) && `Heard about us: ${field('heard', 40)}`,
+  ].filter(Boolean);
+  const message = (extra.length ? extra.join('\n') + '\n\n' : '') + field('message', 4000);
   const r = await env.CRM.submit({
     name: field('name', 160), email: field('email', 200), company: field('company', 160),
-    segment: d.segment === 'college' ? 'Higher ed' : 'Business', message: field('message', 4000),
+    segment: d.segment === 'college' ? 'Higher ed' : 'Business', message: message.slice(0, 4000),
   }).catch((e) => ({ ok: false, status: 502, error: 'The form is down right now. Please email matt@saltmarshai.com.' }));
   return r.ok ? done(true) : done(false, r.error || 'Please try again.', r.status || 400);
 }

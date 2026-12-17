@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a call | Saltmarsh AI</title>
+<meta name="description" content="Book a 20-minute call with Saltmarsh AI about a team AI workshop, an AI Opportunity Assessment, a build, or fractional AI leadership.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="mark" href="/" aria-label="Saltmarsh AI home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#23463F"/><path d="M6 21 C10 19 13 22 16 20 C19 18 22 21 26 19" stroke="#CFE3DF" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M11 20 L10 11 M15 20 L16 8 M19 19 L21 12" stroke="#C9B86A" stroke-width="2" stroke-linecap="round"/></svg>
+        Saltmarsh AI
+      </a>
+      <nav class="topnav" aria-label="Main">
+        <a href="/businesses">Businesses</a>
+        <a href="/colleges">Colleges</a>
+        <a href="/workshops">Workshops</a>
+        <a href="/about">About</a>
+        <a class="btn" href="/book" aria-current="page">Book a call</a>
+      </nav>
+    </div>
+    <div class="intro">
+      <h1>Book a 20&#8209;minute call.</h1>
+      <p class="lede">We'll talk about your team, what you'd like AI to help with, and whether a workshop, an assessment, or a build fits. No pitch deck required.</p>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <section id="contact" class="contact" aria-labelledby="talk">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2 id="talk">What happens next</h2>
+          <ol class="next-steps">
+            <li>Tell me a little about your team below.</li>
+            <li>I'll reply by email with a few times that work.</li>
+            <li>We talk for 20 minutes. If there's a fit, you get a short written proposal.</li>
+          </ol>
+          <p class="muted" style="margin-top:1.25rem">Prefer email? Write to <a href="mailto:matt@saltmarshai.com?subject=Saltmarsh%20AI%20call">matt@saltmarshai.com</a>.</p>
+        </div>
+        <form class="cform" id="cform" method="post" action="/api/contact">
+          <label>Your name<input name="name" autocomplete="name" required maxlength="160"></label>
+          <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label>Company or school<input name="company" autocomplete="organization" maxlength="160"></label>
+          <label>Your role<input name="role" autocomplete="organization-title" maxlength="120"></label>
+          <label>You're with a<select name="segment"><option value="business">Business</option><option value="college">College or university</option></select></label>
+          <label>Interested in<select name="interest" id="interest">
+            <option value="">Not sure yet</option>
+            <option value="workshop">Team AI workshop</option>
+            <option value="assessment">AI Opportunity Assessment</option>
+            <option value="build">Building something</option>
+            <option value="fractional">Fractional AI Lead</option>
+          </select></label>
+          <label class="full">What do you hope AI will help your team do?<textarea name="message" required maxlength="4000" placeholder="A task that eats your team's time, a question about AI, or anything else."></textarea></label>
+          <label class="full">How did you hear about Saltmarsh AI?<select name="heard">
+            <option value="">Choose one</option>
+            <option>LinkedIn</option>
+            <option>Newsletter</option>
+            <option>Referral</option>
+            <option>Search</option>
+            <option>Event</option>
+            <option>Other</option>
+          </select></label>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
+          <input type="hidden" name="elapsed" value="">
+          <input type="hidden" name="page" value="/book">
+          <div class="actions full">
+            <button class="btn" type="submit">Send</button>
+            <p class="form-msg" id="cform-msg" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Saltmarsh AI LLC, Salt Lake City, Utah</span>
+    <nav aria-label="Footer">
+      <a href="/businesses">Businesses</a>
+      <a href="/colleges">Colleges</a>
+      <a href="/workshops">Workshops</a>
+      <a href="/about">About</a>
+      <a href="/book">Book a call</a>
+      <a href="mailto:matt@saltmarshai.com">matt@saltmarshai.com</a>
+    </nav>
+    <span>Built with Claude Code</span>
+  </div>
+</footer>
+<script>
+{
+  // Booking form: sends in the background and shows the result in place.
+  const f = document.getElementById('cform'), msg = document.getElementById('cform-msg'), t0 = Date.now();
+  const show = (text, err) => { msg.textContent = text; msg.className = 'form-msg' + (err ? ' err' : ''); };
+  const q = new URLSearchParams(location.search);
+  if (q.get('sent') === '1') show('Thanks. Your note is on its way, and Matt will reply by email.');
+  if (q.get('sent') === '0') show('That didn\'t go through. Please email matt@saltmarshai.com.', true);
+  // Links like /book?about=workshop preselect what they're interested in.
+  const about = q.get('about');
+  // /book?for=college preselects the college option.
+  if (q.get('for') === 'college') f.elements.segment.value = 'college';
+  if (about && f.elements.interest.querySelector(`option[value="${CSS.escape(about)}"]`)) f.elements.interest.value = about;
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    f.elements.elapsed.value = Date.now() - t0;
+    const btn = f.querySelector('button'); btn.disabled = true; show('Sending...');
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'That didn\'t go through. Please email matt@saltmarshai.com.');
+      f.reset(); show('Thanks. Your note is on its way, and Matt will reply by email.');
+    } catch (err) { show(err.message, true); }
+    btn.disabled = false;
+  });
+}
+</script>
+</body>
+</html>
