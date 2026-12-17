@@ -30,22 +30,36 @@
       </linearGradient>
     </defs>
     <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="l-mtn">
     <!-- Wasatch Front, far off -->
     <path d="M0 560 L90 530 L170 548 L260 500 L330 520 L410 470 L480 498 L560 455 L640 490 L720 462 L800 505 L880 478 L960 520 L1040 486 L1130 515 L1210 470 L1290 500 L1370 458 L1450 492 L1530 470 L1600 488 L1600 600 L0 600Z" fill="#C5D7D2"/>
     <path d="M0 585 L120 565 L240 578 L380 556 L520 574 L680 552 L820 576 L980 558 L1120 578 L1280 560 L1440 576 L1600 562 L1600 610 L0 610Z" fill="#B3CAC4"/>
+    </g>
+    <g id="l-water">
     <!-- open water of the lake -->
     <rect y="596" width="1600" height="40" fill="url(#water)"/>
     <path d="M140 612 H330 M520 606 H640 M900 618 H1120 M1300 609 H1450" stroke="#F4F8F6" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="l-far">
     <!-- far marsh -->
     <path d="M0 628 C200 618 380 636 560 626 C760 615 940 640 1140 628 C1320 618 1460 634 1600 624 L1600 700 L0 700Z" fill="#A9B06E"/>
+    </g>
+    <g id="l-mid">
     <!-- middle marsh -->
     <path d="M0 668 C180 650 330 676 520 660 C720 644 900 678 1110 662 C1300 648 1450 672 1600 658 L1600 780 L0 780Z" fill="#8C9A4E"/>
+    </g>
+    <g id="l-near">
     <!-- near marsh -->
     <path d="M0 760 C160 744 300 770 500 752 C640 740 760 762 860 758 C1000 752 1140 770 1300 750 C1440 734 1520 756 1600 748 L1600 900 L0 900Z" fill="url(#near)"/>
+    </g>
+    <g id="l-chan">
     <!-- tidal channel winding back toward the lake -->
     <path d="M760 900 C700 840 860 800 820 760 C780 722 640 720 700 690 C750 666 900 676 880 652 C866 636 820 634 840 626 L862 626 C852 636 902 640 910 654 C930 684 790 690 760 702 C720 720 860 730 900 762 C950 804 820 850 900 900Z" fill="url(#water)"/>
+    </g>
+    <g id="l-plants">
     <g id="pickle"></g>
     <g id="blades"></g>
+    </g>
   </svg>
 
   <div class="wrap">
@@ -193,6 +207,35 @@
     }
   });
   pk.innerHTML = p;
+}
+{
+  // Parallax: as the page scrolls, far layers sink slower than near ones and the grass grows,
+  // so it feels like stepping down into the marsh. Off for people who ask for less motion.
+  const land = document.querySelector('.hero .land');
+  const layers = [['l-mtn', 140, 0], ['l-water', 105, 0], ['l-far', 75, 0], ['l-mid', 40, .06], ['l-near', 0, .22], ['l-plants', 0, .22]]
+    .map(([id, drop, grow]) => [document.getElementById(id), drop, grow]);
+  const chan = document.getElementById('l-chan');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let queued = false;
+  const draw = () => {
+    queued = false;
+    const r = land.getBoundingClientRect();
+    // 0 at the top of the page, 1 once the scene has scrolled out of view.
+    const t = still.matches ? 0 : Math.min(1, Math.max(0, scrollY / (r.bottom + scrollY)));
+    // The channel stays joined to the lake: its far end sinks with the water while its near end stays put.
+    const kx = 1 + .22 * t, sy = (274 - 105 * t) / 274;
+    chan.setAttribute('transform', `translate(${800 - 800 * kx} ${900 - 900 * sy}) scale(${kx} ${sy})`);
+    for (const [g, drop, grow] of layers) {
+      const k = 1 + grow * t;
+      // Grow from the bottom centre of the scene (800, 900 in its own units).
+      g.setAttribute('transform', `translate(${800 - 800 * k} ${drop * t + 900 - 900 * k}) scale(${k})`);
+    }
+  };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  still.addEventListener('change', ask);
+  draw();
 }
 </script>
 </body>
