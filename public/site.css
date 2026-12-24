@@ -179,3 +179,9 @@ footer nav a:hover{text-decoration:underline}
 .strip.one{display:block}
 .strip.one article{border-top:0;padding-top:0;background:none;border:0}
 @media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}}
+
+/* Businesses: the tools Saltmarsh runs on */
+.current.tools{gap:1.75rem 4rem}
+.current.tools h3{font-size:1.25rem;margin-bottom:.35rem}
+.tools-note{margin:2.5rem 0 0;max-width:44rem}
+.intro-row.on-dark p,.current.tools p,.tools-note{color:#C9D8D1}
