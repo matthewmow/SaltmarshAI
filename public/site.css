@@ -171,6 +171,11 @@ footer nav a:hover{text-decoration:underline}
 .doors p{color:var(--muted)}
 .door-note{margin:1.75rem 0 0;max-width:none;color:var(--muted)}
 .offers.short p{font-size:1rem}
+/* Home: current work, inside the marsh band */
+.current{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 4rem;margin:2.5rem 0 0;padding:0;list-style:none}
+.current h3{font-size:clamp(1.4rem,2.4vw,1.75rem);margin-bottom:.6rem}
+.current p{margin:0}
+@media (max-width:760px){.current{grid-template-columns:minmax(0,1fr)}}
 .strip.one{display:block}
 .strip.one article{border-top:0;padding-top:0;background:none;border:0}
 @media (max-width:760px){.doors{grid-template-columns:minmax(0,1fr)}}
