@@ -36,7 +36,7 @@ async function contact(request, env, url) {
   if (!env.CRM) return done(false, 'The form is down right now. Please email matt@saltmarshai.com.', 503);
   const field = (k, max) => String(d[k] ?? '').trim().slice(0, max);
   // The /book form asks a few more questions. The CRM takes one message, so they go on top of it.
-  const INTEREST = { workshop: 'Team AI workshop', assessment: 'AI Opportunity Assessment', build: 'Building something', fractional: 'Fractional AI Lead' };
+  const INTEREST = { workshop: 'Team AI workshop', assessment: 'AI Opportunity Assessment', build: 'Building something', fractional: 'Fractional AI Lead', lecture: 'Teaching or a guest lecture' };
   const extra = [
     field('role', 120) && `Role: ${field('role', 120)}`,
     INTEREST[d.interest] && `Interested in: ${INTEREST[d.interest]}`,
