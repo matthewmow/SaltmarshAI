@@ -185,3 +185,15 @@ footer nav a:hover{text-decoration:underline}
 .current.tools h3{font-size:1.25rem;margin-bottom:.35rem}
 .tools-note{margin:2.5rem 0 0;max-width:44rem}
 .intro-row.on-dark p,.current.tools p,.tools-note{color:#C9D8D1}
+
+/* Home: the intern story. The marsh grass grows as the intern learns the business. */
+.intern{background:#E9F1EE}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2rem;margin:0;padding:0;list-style:none}
+.stages li{display:flex;flex-direction:column}
+.stages .grow{display:block;overflow:visible;width:120px;height:74px}
+.stages .when{border-top:3px solid var(--grass);padding-top:.9rem;margin-bottom:.35rem;font-weight:600;font-size:.95rem;color:var(--muted)}
+.stages p{color:var(--muted);margin:0 0 .9rem}
+.stages .ai{margin:auto 0 0;color:var(--ink)}
+.intern-end{margin:2.75rem 0 0;max-width:44rem;font-size:1.15rem}
+@media (max-width:900px){.stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem 2rem}}
+@media (max-width:560px){.stages{grid-template-columns:minmax(0,1fr)}}
